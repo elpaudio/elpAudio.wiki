@@ -91,7 +91,7 @@ argument 2/3 - coordinates where to draw this sprite
 
 TODO
 
-SOUND PLAYER
+### SOUND PLAYER
 
 To manipulate sounds there are so many built-in sound_* functions. Those functions are easy-to-use, but it only supports WAV and MP3s. Simple code for playing song with built-in functions:
 ```gml
