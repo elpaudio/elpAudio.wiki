@@ -20,8 +20,9 @@ What is this function? Here is an answer:
 ```gml
 InitVisVars(x,y,width,height) //initialize visualiser
 if !MinVisVars(144,64) exit //will not execute code if visualiser's width and height are less than arguments.
-if !variable_global_exists('myinit') {
-global.myinit=0;
+if !variable_local_exists('myinit') myinit=0;
+if myinit=0 {
+myinit=1;
 coins=0;
 hp=1;
 } else {if global.myinit=1 {global.myinit=0;
