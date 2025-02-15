@@ -27,6 +27,6 @@ draw_line(view_wport/2+px,view_hport/2+py,view_wport/2-dx,view_hport/2-dy);
 ```
 
 There are "events" in plugins, 4 of them:
-`create` - event that is executing once
-`step` - event that is executing every frame
-`draw` - `step` event but you can draw in here
+- `create` - event that is executing once
+- `step` - event that is executing every frame
+- `draw` - `step` event but you can draw in here
