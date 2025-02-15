@@ -14,6 +14,7 @@ It is mandatory to put `InitVisVars(x,y,width,height)` into your visualiser file
 What is this function? Here is an answer:
 
 `InitVisVars(x of visualiser draw, y of visualiser draw, width of visualiser draw, height of visualiser draw)`
+`VisReset()` is a function that returns `true` if user has clicked the "Reset visualisers" button when RMB on settings button. Can be usefull if you have added sprites, sounds, surfaces, etc.
 
 `visualiser draw` is where drawable objects will be drawn. Example:
 
@@ -25,9 +26,12 @@ if myinit=0 {
 myinit=1;
 coins=0;
 hp=1;
-} else {if global.myinit=1 {global.myinit=0;
-coins=0;
-hp=1;}}
+}
+if VisReset() {
+coins=0
+hp=1
+myinit=0
+}
 ```
 
 **DO NOT** set your variables as these names:
@@ -52,8 +56,9 @@ They can break elpAudio visualiser if they will be reassigned! Better use '_' sy
 ```gml
 InitVisVars(x,y,width,height)
 if !MinVisVars(144,64) exit
-if !variable_local_exists('__test') {
-__test=0
+if !variable_local_exists('__test') __test=0
+if test=0 {
+__test=1
 player_x=0
 player_y=0
 }
@@ -96,16 +101,20 @@ TODO
 
 To manipulate sounds there are so many built-in sound_* functions. Those functions are easy-to-use, but it only supports WAV and MP3s. Simple code for playing song with built-in functions:
 ```gml
-if !variable_global_exists('myinit') {
-global.myinit=0; mysnd=sound_add("hooray.wav",1);}
-else if global.myinit=0 {global.myinit=1; sound_play(mysnd);}
+if !variable_local_exists('myinit') myinit=0
+if myinit=0 {
+myinit=1; mysnd=sound_add("hooray.wav",1);
+sound_play(mysnd);
+}
+if VisReset() {sound_delete(mysnd)}
 ```
 The code above adds a sound "hooray.wav" with preload and then plays it once.
 But, instead of built-in functions, elpAudio has a FMOD support. And even a mega simple function for playing music is here. Simple code for playing song with FMOD functions:
 ```gml
-if !variable_global_exists('myinit') {
-global.myinit=0; eaPlay(4)}
+if !variable_local_exists('myinit') myinit=0
+if myinit=0 {
+myinit=1; 
+eaPlay(4);
+}
 ```
-Do you get the idea of `eaPlay(4)`? No? 
-
 `eaPlay` stops a current song and plays new song from position of a current playlist. So, if 4th song is, for example, "D:\Music\PULSE - Let The Hustlers Play.wav", and `eaPlay(4)` was called then elpAudio will play "D:\Music\PULSE - Let The Hustlers Play.wav".
